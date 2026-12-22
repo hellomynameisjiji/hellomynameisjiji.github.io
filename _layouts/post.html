@@ -1,0 +1,7 @@
+---
+layout: default
+---
+<article><time>{{ page.date | date: "%Y.%m.%d" }}</time>
+<h1>{{ page.title | escape }}</h1>
+{{ content }}
+<a href="{{ '/' | relative_url }}#notes">← All notes</a></article>

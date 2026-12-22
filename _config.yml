@@ -1,0 +1,10 @@
+title: Jihyeon Hyeong
+timezone: Europe/Berlin
+permalink: /notes/:title/
+exclude: [README.md]
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

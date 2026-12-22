@@ -1,0 +1,55 @@
+---
+layout: default
+title: Home
+---
+<div class="intro"><div>
+<h1>Jihyeon <em>Hyeong</em></h1>
+<div class="bio"><p>I study how AI shapes our choices and what happens when AI agents make decisions in conflict.</p>
+<p>I’m a PhD researcher at the Center for Humans and Machines at the Max Planck Institute for Human Development in Berlin, supervised by Iyad Rahwan.</p></div></div><img class="portrait" alt="Jihyeon Hyeong" src="{{ '/assets/jihyeon.jpg' | relative_url }}"></div>
+
+
+<section id="research"><h2>Research</h2>
+<div class="grid"><div><h3>AI in conflict</h3><p>When countries rely on different AI models, does a crisis unfold differently? I use simulated international crises to study when AI agents escalate tensions or pull back.</p></div>
+<div><h3>Conversational influence</h3><p>How much can a conversation change what we choose? I study how AI assistants steer readers toward particular books and whether readers notice that influence.</p></div></div></section>
+
+{% assign empty_list = "" | split: "," %}
+<section id="publications"><h2>Publications</h2><div>
+{% assign papers = site.data.publications | default: empty_list | sort: "year" | reverse %}
+{% for pub in papers %}
+<div class="entry"><time>{{ pub.year }}</time><div>
+<h3>{{ pub.title | escape }}</h3>
+<p>{{ pub.authors | escape }}<br><em>{{ pub.venue | escape }}</em></p>
+{% if pub.paper and pub.paper != "" %}<a href="{{ pub.paper | escape }}">Paper ↗</a>{% endif %}
+{% if pub.code and pub.code != "" %}<a href="{{ pub.code | escape }}">Code ↗</a>{% endif %}
+</div></div>
+{% else %}<p>Publication list coming soon.</p>{% endfor %}
+</div></section>
+
+<section id="news"><h2>News</h2><div>
+
+{% assign updates = site.data.news | default: empty_list | sort: "date" | reverse %}
+{% for item in updates %}
+<div class="entry"><time>{{ item.date | date: "%b %Y" }}</time><div>{% if item.url and item.url != "" %}<a href="{{ item.url | escape }}">{{ item.text | escape }} ↗</a>{% else %}{{ item.text | escape }}{% endif %}</div></div>
+{% else %}<p>No updates yet.</p>{% endfor %}
+</div></section>
+<section id="picks"><h2>Monthly Picks</h2><div>
+{% assign months = site.data.picks | sort: "month" | reverse %}
+{% for issue in months %}
+{% assign label = issue.month | append: "-01" | date: "%B %Y" %}
+{% if forloop.first %}<time datetime="{{ issue.month }}">{{ label }}</time>{% else %}<details><summary>{{ label }}</summary>{% endif %}
+<div class="picks">
+{% for pick in issue.items %}
+<div><small>{{ pick.type | upcase | escape }}</small>
+<h3>{% if pick.url and pick.url != "" %}<a href="{{ pick.url | escape }}">{{ pick.title | escape }} ↗</a>{% else %}{{ pick.title | escape }}{% endif %}</h3>
+<span>{{ pick.creator | escape }}</span>
+{% if pick.note and pick.note != "" %}<p>{{ pick.note | escape }}</p>{% endif %}</div>
+{% endfor %}
+</div>
+{% unless forloop.first %}</details>{% endunless %}
+{% else %}<p>First picks coming soon.</p>{% endfor %}
+</div></section>
+<section id="notes"><h2>Notes</h2><div>
+{% for post in site.posts %}
+<a class="row" href="{{ post.url | relative_url }}"><time>{{ post.date | date: "%Y.%m.%d" }}</time>{{ post.title | escape }}</a>
+{% else %}<p>No notes published yet.</p>{% endfor %}
+</div></section>
